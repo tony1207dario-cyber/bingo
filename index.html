@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Jugador de bingo 90 con cartón aleatorio, sorteo automático y detección de líneas y bingo." />
+    <title>Bingo 90</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Juego individual</p>
+        <h1>Bingo <span>90</span></h1>
+        <p class="hero-description">Genera tu cartón, saca los números y completa la línea o todo el cartón.</p>
+      </header>
+
+      <main class="game-layout">
+        <section class="panel card-panel" aria-labelledby="card-title">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Tu cartón</p>
+              <h2 id="card-title">Cartón de bingo</h2>
+            </div>
+            <span class="badge">15 números</span>
+          </div>
+          <div class="card-scroll">
+            <table class="bingo-card">
+              <caption class="sr-only">Cartón con tres filas y nueve columnas</caption>
+              <thead>
+                <tr>
+                  <th scope="col">1–10</th>
+                  <th scope="col">11–20</th>
+                  <th scope="col">21–30</th>
+                  <th scope="col">31–40</th>
+                  <th scope="col">41–50</th>
+                  <th scope="col">51–60</th>
+                  <th scope="col">61–70</th>
+                  <th scope="col">71–80</th>
+                  <th scope="col">81–90</th>
+                </tr>
+              </thead>
+              <tbody id="card-body"></tbody>
+            </table>
+          </div>
+          <p class="card-help">Los números cantados se marcan automáticamente.</p>
+        </section>
+
+        <aside class="panel controls-panel" aria-labelledby="controls-title">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Partida</p>
+              <h2 id="controls-title">Controles</h2>
+            </div>
+          </div>
+
+          <p class="current-label">Número actual</p>
+          <div class="current-number" id="current-number" aria-live="polite">—</div>
+          <p id="status" class="status" role="status" aria-live="polite">Pulsa «Sacar número» para empezar la partida.</p>
+
+          <div class="actions">
+            <button id="draw-button" class="button primary" type="button">Sacar número</button>
+            <button id="new-game-button" class="button secondary" type="button">Nueva partida</button>
+          </div>
+
+          <div class="progress">
+            <div class="progress-label">
+              <span>Progreso</span>
+              <strong id="progress-text">0 de 90 números cantados</strong>
+            </div>
+            <progress id="progress-bar" max="90" value="0"></progress>
+          </div>
+
+          <section class="history-section" aria-labelledby="history-title">
+            <div class="history-section-header">
+              <h3 id="history-title">Historial</h3>
+              <span>Más reciente primero</span>
+            </div>
+            <p id="history-empty" class="history-empty">Aún no se han cantado números.</p>
+            <ul id="history" class="history" aria-label="Números cantados" hidden></ul>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="footer">Bingo 90 · HTML, CSS y JavaScript</footer>
+    </div>
+  </body>
+</html>
